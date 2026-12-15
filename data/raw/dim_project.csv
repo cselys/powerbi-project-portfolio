@@ -1,0 +1,19 @@
+project_id,project_name,department,manager,category,status,start_date,planned_end_date,forecast_end_date,budget
+P001,Fashion Program 01,Product Development,Manager 1,Fashion,In progress,2026-06-01,2026-10-29,2026-10-29,120000
+P002,Lifestyle Program 02,Sourcing,Manager 2,Lifestyle,Complete,2026-06-10,2026-12-07,2026-12-04,85000
+P003,Fitness Program 03,Production,Manager 3,Fitness,In progress,2026-06-19,2026-12-31,2026-12-31,220000
+P004,Corporate Program 04,Quality,,Corporate,At risk,2026-06-28,2026-12-25,2027-01-29,160000
+P005,PPE Workwear Program 05,Logistics,Manager 5,PPE Workwear,Complete,2026-07-07,2027-01-03,2027-01-09,120000
+P006,Fashion Program 06,Product Development,Manager 6,Fashion,In progress,2026-07-16,2026-12-13,2026-12-13,160000
+P007,Lifestyle Program 07,Sourcing,Manager 1,Lifestyle,At risk,2026-07-25,2027-01-06,2027-01-27,85000
+P008,Fitness Program 08, production ,Manager 2,Fitness,In progress,2026-08-03,2027-01-15,2027-01-22,300000
+P009,Corporate Program 09,Quality,Manager 3,Corporate,At risk,2026-08-12,2027-01-09,2027-02-13,300000
+P010,PPE Workwear Program 10,Logistics,Manager 4,PPE Workwear,At risk,2026-08-21,2027-03-04,2027-03-25,120000
+P011,Fashion Program 11,Product Development,Manager 5,Fashion,In progress,2026-08-30,2027-02-11,2027-02-18,60000
+P012,Lifestyle Program 12,Sourcing,Manager 6,Lifestyle,In progress,2026-09-08,2027-02-20,2027-02-13,120000
+P013,Fitness Program 13,Production,Manager 1,Fitness,In progress,2026-09-17,2027-03-16,2027-03-16,60000
+P014,Corporate Program 14,Quality,Manager 2,Corporate,In progress,2026-09-26,2027-03-25,2027-04-01,300000
+P015,PPE Workwear Program 15,Logistics,Manager 3,PPE Workwear,In progress,2026-10-05,2027-03-04,2027-03-04,220000
+P016,Fashion Program 16,Product Development,Manager 4,Fashion,In progress,2026-10-14,2027-03-28,2027-03-21,60000
+P017,Lifestyle Program 17,Sourcing,Manager 5,Lifestyle,In progress,2026-10-23,2027-04-21,2027-04-28,120000
+P018,Fitness Program 18,Production,Manager 6,Fitness,In progress,2026-11-01,2027-04-15,2027-04-15,120000
