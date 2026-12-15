@@ -1,0 +1,91 @@
+milestone_id,project_id,milestone_name,planned_date,actual_date,status
+P001-M1,P001,Sampling approved,2026-07-01,2026-06-26,Complete
+P001-M2,P001,Materials received,2026-08-02,2026-08-20,Complete
+P001-M3,P001,Production complete,2026-09-03,2026-09-01,Complete
+P001-M4,P001,Quality check,2026-10-05,,Overdue
+P001-M5,P001,Shipment,2026-11-06,,Overdue
+P002-M1,P002,Sampling approved,2026-07-10,2026-07-14,Complete
+P002-M2,P002,Materials received,2026-08-11,2026-08-21,Complete
+P002-M3,P002,Production complete,2026-09-12,2026-09-22,Complete
+P002-M4,P002,Quality check,2026-10-14,2026-10-24,Complete
+P002-M5,P002,Shipment,2026-11-15,2026-11-15,Complete
+P003-M1,P003,Sampling approved,2026-07-19,2026-07-23,Complete
+P003-M2,P003,Materials received,2026-08-20,2026-09-07,Complete
+P003-M3,P003,Production complete,2026-09-21,2026-09-16,Complete
+P003-M4,P003,Quality check,2026-10-23,,Overdue
+P003-M5,P003,Shipment,2026-11-24,2026-11-19,Complete
+P004-M1,P004,Sampling approved,2026-07-28,2026-08-01,Complete
+P004-M2,P004,Materials received,2026-08-29,,Overdue
+P004-M3,P004,Production complete,2026-09-30,2026-09-28,Complete
+P004-M4,P004,Quality check,2026-11-01,2026-10-27,Complete
+P004-M5,P004,Shipment,2026-12-03,2026-12-13,Complete
+P005-M1,P005,Sampling approved,2026-08-06,2026-08-24,Complete
+P005-M2,P005,Materials received,2026-09-07,2026-09-07,Complete
+P005-M3,P005,Production complete,2026-10-09,2026-10-19,Complete
+P005-M4,P005,Quality check,2026-11-10,2026-11-08,Complete
+P005-M5,P005,Shipment,2026-12-12,2026-12-07,Complete
+P006-M1,P006,Sampling approved,2026-08-15,2026-08-10,Complete
+P006-M2,P006,Materials received,2026-09-16,2026-09-16,Complete
+P006-M3,P006,Production complete,2026-10-18,,Overdue
+P006-M4,P006,Quality check,2026-11-19,2026-11-14,Complete
+P006-M5,P006,Shipment,2026-12-21,,Upcoming
+P007-M1,P007,Sampling approved,2026-08-24,,Overdue
+P007-M2,P007,Materials received,2026-09-25,2026-09-23,Complete
+P007-M3,P007,Production complete,2026-10-27,2026-10-27,Complete
+P007-M4,P007,Quality check,2026-11-28,2026-11-28,Complete
+P007-M5,P007,Shipment,2026-12-30,,Upcoming
+P008-M1,P008,Sampling approved,2026-09-02,,Overdue
+P008-M2,P008,Materials received,2026-10-04,2026-09-29,Complete
+P008-M3,P008,Production complete,2026-11-05,2026-11-05,Complete
+P008-M4,P008,Quality check,2026-12-07,,Overdue
+P008-M5,P008,Shipment,2027-01-08,,Upcoming
+P009-M1,P009,Sampling approved,2026-09-11,2026-09-11,Complete
+P009-M2,P009,Materials received,2026-10-13,2026-10-31,Complete
+P009-M3,P009,Production complete,2026-11-14,2026-12-02,Complete
+P009-M4,P009,Quality check,2026-12-16,,Upcoming
+P009-M5,P009,Shipment,2027-01-17,,Upcoming
+P010-M1,P010,Sampling approved,2026-09-20,2026-09-15,Complete
+P010-M2,P010,Materials received,2026-10-22,2026-10-26,Complete
+P010-M3,P010,Production complete,2026-11-23,2026-11-23,Complete
+P010-M4,P010,Quality check,2026-12-25,,Upcoming
+P010-M5,P010,Shipment,2027-01-26,,Upcoming
+P011-M1,P011,Sampling approved,2026-09-29,2026-09-27,Complete
+P011-M2,P011,Materials received,2026-10-31,,Overdue
+P011-M3,P011,Production complete,2026-12-02,2026-12-02,Complete
+P011-M4,P011,Quality check,2027-01-03,,Upcoming
+P011-M5,P011,Shipment,2027-02-04,,Upcoming
+P012-M1,P012,Sampling approved,2026-10-08,2026-10-03,Complete
+P012-M2,P012,Materials received,2026-11-09,,Overdue
+P012-M3,P012,Production complete,2026-12-11,2026-12-14,Complete
+P012-M4,P012,Quality check,2027-01-12,,Upcoming
+P012-M5,P012,Shipment,2027-02-13,,Upcoming
+P013-M1,P013,Sampling approved,2026-10-17,2026-11-04,Complete
+P013-M2,P013,Materials received,2026-11-18,2026-12-06,Complete
+P013-M3,P013,Production complete,2026-12-20,,Upcoming
+P013-M4,P013,Quality check,2027-01-21,,Upcoming
+P013-M5,P013,Shipment,2027-02-22,,Upcoming
+P014-M1,P014,Sampling approved,2026-10-26,2026-10-24,Complete
+P014-M2,P014,Materials received,2026-11-27,2026-12-01,Complete
+P014-M3,P014,Production complete,2026-12-29,,Upcoming
+P014-M4,P014,Quality check,2027-01-30,,Upcoming
+P014-M5,P014,Shipment,2027-03-03,,Upcoming
+P015-M1,P015,Sampling approved,2026-11-04,2026-11-04,Complete
+P015-M2,P015,Materials received,2026-12-06,2026-12-14,Complete
+P015-M3,P015,Production complete,2027-01-07,,Upcoming
+P015-M4,P015,Quality check,2027-02-08,,Upcoming
+P015-M5,P015,Shipment,2027-03-12,,Upcoming
+P016-M1,P016,Sampling approved,2026-11-13,2026-11-17,Complete
+P016-M2,P016,Materials received,2026-12-15,,Upcoming
+P016-M3,P016,Production complete,2027-01-16,,Upcoming
+P016-M4,P016,Quality check,2027-02-17,,Upcoming
+P016-M5,P016,Shipment,2027-03-21,,Upcoming
+P017-M1,P017,Sampling approved,2026-11-22,2026-11-17,Complete
+P017-M2,P017,Materials received,2026-12-24,,Upcoming
+P017-M3,P017,Production complete,2027-01-25,,Upcoming
+P017-M4,P017,Quality check,2027-02-26,,Upcoming
+P017-M5,P017,Shipment,2027-03-30,,Upcoming
+P018-M1,P018,Sampling approved,2026-12-01,2026-11-29,Complete
+P018-M2,P018,Materials received,2027-01-02,,Upcoming
+P018-M3,P018,Production complete,2027-02-03,,Upcoming
+P018-M4,P018,Quality check,2027-03-07,,Upcoming
+P018-M5,P018,Shipment,2027-04-08,,Upcoming
