@@ -1,0 +1,20 @@
+{
+  "as_of": "2026-12-14",
+  "projects": 18,
+  "tasks": 144,
+  "milestones": 90,
+  "budget": 2730000,
+  "actual_cost": 1901352.24,
+  "budget_variance": 828647.76,
+  "completion_pct": 0.591446,
+  "eac_simple": 3214749.58,
+  "forecast_overrun": 484749.58,
+  "avg_schedule_variance_days": 7.1667,
+  "milestones_due": 58,
+  "milestones_on_time": 28,
+  "milestone_achievement_pct": 0.482759,
+  "overdue_tasks": 13,
+  "utilization_pct": 0.83944,
+  "allocated_hours": 6232,
+  "capacity_hours_selected_person_weeks": 7424
+}
