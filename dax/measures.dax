@@ -1,0 +1,88 @@
+-- Paste one measure at a time. Fixed as-of date makes the demo reproducible.
+As Of Date = DATE ( 2026, 12, 14 )
+
+Projects = COUNTROWS ( dim_project )
+
+Total Budget = SUM ( dim_project[budget] )
+
+Actual Cost = SUM ( fact_cost[actual_cost] )
+
+Budget Variance = [Total Budget] - [Actual Cost]
+
+Budget Burn % = DIVIDE ( [Actual Cost], [Total Budget] )
+
+Completion % =
+DIVIDE (
+    SUMX ( fact_task, fact_task[planned_hours] * fact_task[percent_complete] ),
+    SUM ( fact_task[planned_hours] )
+)
+
+Earned Value =
+SUMX ( dim_project, dim_project[budget] * CALCULATE ( [Completion %] ) )
+
+EAC (Simple) = DIVIDE ( [Actual Cost], [Completion %] )
+
+Forecast Overrun = [EAC (Simple)] - [Total Budget]
+
+Schedule Variance Days =
+AVERAGEX (
+    dim_project,
+    DATEDIFF ( dim_project[planned_end_date], dim_project[forecast_end_date], DAY )
+)
+
+Late Projects =
+COUNTROWS (
+    FILTER ( dim_project, dim_project[forecast_end_date] > dim_project[planned_end_date] )
+)
+
+Milestones Due =
+COUNTROWS ( FILTER ( fact_milestone, fact_milestone[planned_date] <= [As Of Date] ) )
+
+Milestones On Time =
+COUNTROWS (
+    FILTER (
+        fact_milestone,
+        fact_milestone[planned_date] <= [As Of Date]
+            && NOT ISBLANK ( fact_milestone[actual_date] )
+            && fact_milestone[actual_date] <= fact_milestone[planned_date]
+    )
+)
+
+Milestone Achievement % = DIVIDE ( [Milestones On Time], [Milestones Due] )
+
+Overdue Tasks =
+COUNTROWS (
+    FILTER (
+        fact_task,
+        fact_task[planned_end_date] < [As Of Date]
+            && fact_task[status] <> "Complete"
+    )
+)
+
+Allocated Hours = SUM ( fact_allocation[allocated_hours] )
+
+Capacity Hours =
+SUMX (
+    SUMMARIZE ( fact_allocation, fact_allocation[person_id], fact_allocation[week_start_date] ),
+    LOOKUPVALUE (
+        dim_person[capacity_hours_week],
+        dim_person[person_id], fact_allocation[person_id]
+    )
+)
+
+Utilization % = DIVIDE ( [Allocated Hours], [Capacity Hours] )
+
+Cumulative Actual Cost =
+VAR CurrentDate = MAX ( dim_date[date] )
+RETURN
+    CALCULATE (
+        [Actual Cost],
+        FILTER ( ALL ( dim_date ), dim_date[date] <= CurrentDate )
+    )
+
+Project Health =
+IF (
+    [Forecast Overrun] > 0.10 * [Total Budget] || [Schedule Variance Days] >= 21,
+    "Red",
+    IF ( [Forecast Overrun] > 0 || [Schedule Variance Days] > 0, "Amber", "Green" )
+)

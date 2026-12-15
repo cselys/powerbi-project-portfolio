@@ -1,0 +1,112 @@
+DEFINE
+
+    MEASURE dim_project[Projects] =
+        COUNTROWS ( dim_project )
+
+    MEASURE dim_project[Total Budget] =
+        SUM ( dim_project[budget] )
+
+    MEASURE dim_project[Actual Cost] =
+        SUM ( fact_cost[actual_cost] )
+
+    MEASURE dim_project[Budget Variance] =
+        [Total Budget] - [Actual Cost]
+
+    MEASURE dim_project[Budget Burn %] =
+        DIVIDE ( [Actual Cost], [Total Budget] )
+
+    MEASURE dim_project[Completion %] =
+        DIVIDE (
+            SUMX ( fact_task, fact_task[planned_hours] * fact_task[percent_complete] ),
+            SUM ( fact_task[planned_hours] )
+        )
+
+    MEASURE dim_project[Earned Value] =
+        SUMX ( dim_project, dim_project[budget] * CALCULATE ( [Completion %] ) )
+
+    MEASURE dim_project[EAC (Simple)] =
+        DIVIDE ( [Actual Cost], [Completion %] )
+
+    MEASURE dim_project[Forecast Overrun] =
+        [EAC (Simple)] - [Total Budget]
+
+    MEASURE dim_project[Schedule Variance Days] =
+        AVERAGEX (
+            dim_project,
+            DATEDIFF ( dim_project[planned_end_date], dim_project[forecast_end_date], DAY )
+        )
+
+    MEASURE dim_project[Late Projects] =
+        COUNTROWS (
+            FILTER ( dim_project, dim_project[forecast_end_date] > dim_project[planned_end_date] )
+        )
+
+    MEASURE dim_project[Milestones Due] =
+        COUNTROWS ( FILTER ( fact_milestone, fact_milestone[planned_date] <= [As Of Date] ) )
+
+    MEASURE dim_project[Milestones On Time] =
+        COUNTROWS (
+            FILTER (
+                fact_milestone,
+                fact_milestone[planned_date] <= [As Of Date]
+                    && NOT ISBLANK ( fact_milestone[actual_date] )
+                    && fact_milestone[actual_date] <= fact_milestone[planned_date]
+            )
+        )
+
+    MEASURE dim_project[Milestone Achievement %] =
+        DIVIDE ( [Milestones On Time], [Milestones Due] )
+
+    MEASURE dim_project[Overdue Tasks] =
+        COUNTROWS (
+            FILTER (
+                fact_task,
+                fact_task[planned_end_date] < [As Of Date]
+                    && fact_task[status] <> "Complete"
+            )
+        )
+
+    MEASURE dim_project[Allocated Hours] =
+        SUM ( fact_allocation[allocated_hours] )
+
+    MEASURE dim_project[Capacity Hours] =
+        SUMX (
+            SUMMARIZE ( fact_allocation, fact_allocation[person_id], fact_allocation[week_start_date] ),
+            LOOKUPVALUE (
+                dim_person[capacity_hours_week],
+                dim_person[person_id], fact_allocation[person_id]
+            )
+        )
+
+    MEASURE dim_project[Utilization %] =
+        DIVIDE ( [Allocated Hours], [Capacity Hours] )
+
+    MEASURE dim_project[Cumulative Actual Cost] =
+        VAR CurrentDate = MAX ( dim_date[date] )
+        RETURN
+            CALCULATE (
+                [Actual Cost],
+                FILTER ( ALL ( dim_date ), dim_date[date] <= CurrentDate )
+            )
+
+    MEASURE dim_project[Project Health] =
+        IF (
+            [Forecast Overrun] > 0.10 * [Total Budget] || [Schedule Variance Days] >= 21,
+            "Red",
+            IF ( [Forecast Overrun] > 0 || [Schedule Variance Days] > 0, "Amber", "Green" )
+        )
+
+
+EVALUATE
+ROW(
+    "Projects", [Projects],
+    "Budget", [Total Budget],
+    "Actual Cost", [Actual Cost],
+    "Completion %", [Completion %],
+    "EAC (Simple)", [EAC (Simple)],
+    "Milestones Due", [Milestones Due],
+    "Milestones On Time", [Milestones On Time],
+    "Milestone Achievement %", [Milestone Achievement %],
+    "Overdue Tasks", [Overdue Tasks],
+    "Utilization %", [Utilization %]
+)
